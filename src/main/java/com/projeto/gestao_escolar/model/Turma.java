@@ -63,6 +63,12 @@ public class Turma {
     @JsonIgnore
     private Professor professor;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "curso_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JsonIgnore
+    private Curso curso;
+
     public Turma() {
     }
 
