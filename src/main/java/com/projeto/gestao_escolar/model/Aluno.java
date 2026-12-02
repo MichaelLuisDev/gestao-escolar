@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 import static com.projeto.gestao_escolar.utils.ValidacaoUtils.validarTextoObrigatorio;
@@ -327,5 +328,49 @@ public class Aluno {
 
     public void setAssinaturaAluno(String assinaturaAluno) {
         this.assinaturaAluno = assinaturaAluno;
+    }
+
+    public Set<Turma> getTurmas() {
+        return turmas;
+    }
+
+    public void setTurmas(Set<Turma> turmas) {
+        this.turmas = turmas;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Aluno aluno = (Aluno) o;
+        return Objects.equals(id, aluno.id) && Objects.equals(nomeAluno, aluno.nomeAluno) && Objects.equals(cpfAluno, aluno.cpfAluno) && Objects.equals(dataDeNascimentoAluno, aluno.dataDeNascimentoAluno) && Objects.equals(rgAluno, aluno.rgAluno) && Objects.equals(ruaAluno, aluno.ruaAluno) && Objects.equals(bairroAluno, aluno.bairroAluno) && Objects.equals(logadouroAluno, aluno.logadouroAluno) && Objects.equals(cepAluno, aluno.cepAluno) && Objects.equals(estadoAluno, aluno.estadoAluno) && Objects.equals(cidadeAluno, aluno.cidadeAluno) && Objects.equals(ufAluno, aluno.ufAluno) && Objects.equals(celularAluno, aluno.celularAluno) && Objects.equals(emailAluno, aluno.emailAluno) && Objects.equals(nomeMaeAluno, aluno.nomeMaeAluno) && Objects.equals(nomePaiAluno, aluno.nomePaiAluno) && Objects.equals(assinaturaAluno, aluno.assinaturaAluno) && Objects.equals(turmas, aluno.turmas);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nomeAluno, cpfAluno, dataDeNascimentoAluno, rgAluno, ruaAluno, bairroAluno, logadouroAluno, cepAluno, estadoAluno, cidadeAluno, ufAluno, celularAluno, emailAluno, nomeMaeAluno, nomePaiAluno, assinaturaAluno, turmas);
+    }
+
+    @Override
+    public String toString() {
+        return "Aluno{" +
+                "id=" + id +
+                ", nomeAluno='" + nomeAluno + '\'' +
+                ", cpfAluno='" + cpfAluno + '\'' +
+                ", dataDeNascimentoAluno=" + dataDeNascimentoAluno +
+                ", rgAluno='" + rgAluno + '\'' +
+                ", ruaAluno='" + ruaAluno + '\'' +
+                ", bairroAluno='" + bairroAluno + '\'' +
+                ", logadouroAluno='" + logadouroAluno + '\'' +
+                ", cepAluno='" + cepAluno + '\'' +
+                ", estadoAluno='" + estadoAluno + '\'' +
+                ", cidadeAluno='" + cidadeAluno + '\'' +
+                ", ufAluno='" + ufAluno + '\'' +
+                ", celularAluno='" + celularAluno + '\'' +
+                ", emailAluno='" + emailAluno + '\'' +
+                ", nomeMaeAluno='" + nomeMaeAluno + '\'' +
+                ", nomePaiAluno='" + nomePaiAluno + '\'' +
+                ", assinaturaAluno='" + assinaturaAluno + '\'' +
+                ", turmas=" + turmas +
+                '}';
     }
 }

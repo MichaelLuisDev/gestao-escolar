@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.Date;
+import java.util.Objects;
 
 import static com.projeto.gestao_escolar.utils.ValidacaoUtils.validarTextoObrigatorio;
 
@@ -299,5 +300,39 @@ public class Professor {
 
     public void setAssinaturaProfessor(String assinaturaProfessor) {
         this.assinaturaProfessor = assinaturaProfessor;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Professor professor = (Professor) o;
+        return Objects.equals(id, professor.id) && Objects.equals(nomeProfessor, professor.nomeProfessor) && Objects.equals(cpfProfessor, professor.cpfProfessor) && Objects.equals(dataDeNascimentoProfessor, professor.dataDeNascimentoProfessor) && Objects.equals(rgProfessor, professor.rgProfessor) && Objects.equals(ruaProfessor, professor.ruaProfessor) && Objects.equals(bairroProfessor, professor.bairroProfessor) && Objects.equals(logadouroProfessor, professor.logadouroProfessor) && Objects.equals(cepProfessor, professor.cepProfessor) && Objects.equals(estadoProfessor, professor.estadoProfessor) && Objects.equals(cidadeProfessor, professor.cidadeProfessor) && Objects.equals(ufProfessor, professor.ufProfessor) && Objects.equals(celularProfessor, professor.celularProfessor) && Objects.equals(emailProfessor, professor.emailProfessor) && Objects.equals(especialidade, professor.especialidade) && Objects.equals(assinaturaProfessor, professor.assinaturaProfessor);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nomeProfessor, cpfProfessor, dataDeNascimentoProfessor, rgProfessor, ruaProfessor, bairroProfessor, logadouroProfessor, cepProfessor, estadoProfessor, cidadeProfessor, ufProfessor, celularProfessor, emailProfessor, especialidade, assinaturaProfessor);
+    }
+
+    @Override
+    public String toString() {
+        return "Professor{" +
+                "id=" + id +
+                ", nomeProfessor='" + nomeProfessor + '\'' +
+                ", cpfProfessor='" + cpfProfessor + '\'' +
+                ", dataDeNascimentoProfessor=" + dataDeNascimentoProfessor +
+                ", rgProfessor='" + rgProfessor + '\'' +
+                ", ruaProfessor='" + ruaProfessor + '\'' +
+                ", bairroProfessor='" + bairroProfessor + '\'' +
+                ", logadouroProfessor='" + logadouroProfessor + '\'' +
+                ", cepProfessor='" + cepProfessor + '\'' +
+                ", estadoProfessor='" + estadoProfessor + '\'' +
+                ", cidadeProfessor='" + cidadeProfessor + '\'' +
+                ", ufProfessor='" + ufProfessor + '\'' +
+                ", celularProfessor='" + celularProfessor + '\'' +
+                ", emailProfessor='" + emailProfessor + '\'' +
+                ", especialidade='" + especialidade + '\'' +
+                ", assinaturaProfessor='" + assinaturaProfessor + '\'' +
+                '}';
     }
 }

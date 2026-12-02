@@ -1,8 +1,11 @@
 package com.projeto.gestao_escolar.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.projeto.gestao_escolar.exception.RegraDeNegocioException;
 import com.projeto.gestao_escolar.model.Enum.TurnoTurma;
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.Date;
 import java.util.HashSet;
@@ -53,6 +56,12 @@ public class Turma {
             inverseJoinColumns = @JoinColumn(name = "aluno_id")
     )
     private Set<Aluno> alunos = new HashSet<>();
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "professor_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JsonIgnore
+    private Professor professor;
 
     public Turma() {
     }
@@ -195,6 +204,14 @@ public class Turma {
 
     public void setAlunos(Set<Aluno> alunos) {
         this.alunos = alunos;
+    }
+
+    public Professor getProfessor() {
+        return professor;
+    }
+
+    public void setProfessor(Professor professor) {
+        this.professor = professor;
     }
 
     @Override
