@@ -82,6 +82,17 @@ public class Curso {
         validarBooleanObrigatorio(estaAtivo,"curso está ativo?");
     }
 
+    public void atualizarDados(Curso novoCurso){
+        novoCurso.validar();
+        this.nomeCurso = novoCurso.getNomeCurso();
+        this.descricaoCurso = novoCurso.getDescricaoCurso();
+        this.codigoCurso = novoCurso.getCodigoCurso();
+        this.cargaHorariaCurso = novoCurso.getCargaHorariaCurso();
+        this.modalidadeCurso = novoCurso.getModalidadeCurso();
+        this.estaAtivo = novoCurso.getEstaAtivo();
+        novoCurso.validar();
+    }
+
     //GETTERS E SETTERS
 
     public Long getId() {
@@ -132,7 +143,7 @@ public class Curso {
         this.modalidadeCurso = modalidadeCurso;
     }
 
-    public boolean isEstaAtivo() {
+    public boolean getEstaAtivo() {
         return estaAtivo;
     }
 
