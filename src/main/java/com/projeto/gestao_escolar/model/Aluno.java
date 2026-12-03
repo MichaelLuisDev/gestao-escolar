@@ -171,6 +171,7 @@ public class Aluno {
     }
 
     public void atualizarDados(Aluno novoAluno) {
+        novoAluno.validar();
         this.nomeAluno = novoAluno.getNomeAluno();
         this.cpfAluno = novoAluno.getCpfAluno();
         this.dataDeNascimentoAluno = novoAluno.getDataDeNascimentoAluno();

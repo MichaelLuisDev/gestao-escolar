@@ -155,6 +155,7 @@ public class Professor {
     }
 
     public void atualizarDados(Professor novoProfessor) {
+        novoProfessor.validar();
         this.nomeProfessor = novoProfessor.getNomeProfessor();
         this.cpfProfessor = novoProfessor.getCpfProfessor();
         this.dataDeNascimentoProfessor = novoProfessor.getDataDeNascimentoProfessor();

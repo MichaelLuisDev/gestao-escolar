@@ -122,6 +122,7 @@ public class Turma {
     }
 
     public void atualizarDados(Turma novaTurma) {
+        novaTurma.validar();
         this.nomeTurma = novaTurma.getNomeTurma();
         this.anoLetivoTurma = novaTurma.getAnoLetivoTurma();
         this.semestreTurma = novaTurma.getSemestreTurma();
@@ -131,10 +132,9 @@ public class Turma {
         this.dataInicioTurma = novaTurma.getDataInicioTurma();
         this.dataFimTurma = novaTurma.getDataFimTurma();
         this.salaDeAulaTurma = novaTurma.getSalaDeAulaTurma();
-
+        this.isAtiva = isAtiva;
         this.professor = novaTurma.getProfessor();
         this.curso = novaTurma.getCurso();
-
         novaTurma.validar();
     }
 
