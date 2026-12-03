@@ -1,6 +1,7 @@
 package com.projeto.gestao_escolar.utils;
 
 import com.projeto.gestao_escolar.exception.RegraDeNegocioException;
+import com.projeto.gestao_escolar.model.Enum.ModalidadeCurso;
 import com.projeto.gestao_escolar.model.Enum.TurnoTurma;
 
 public class ValidacaoUtils {
@@ -48,6 +49,16 @@ public class ValidacaoUtils {
     public static void validarTurnoObrigatorio(TurnoTurma valor, String campo, int limite) {
         if (valor == null) {
             throw new RegraDeNegocioException(campo + " obrigatorio");
+        }
+    }
+    public static void validarEnumObrigatorio(Enum<?> valor, String campo) {
+        if (valor == null) {
+            throw new RegraDeNegocioException("O campo " + campo + " é obrigatório.");
+        }
+    }
+    public static void validarBooleanObrigatorio(Boolean valor, String campo) {
+        if (valor == null) {
+            throw new RegraDeNegocioException("O campo " + campo + " é obrigatório.");
         }
     }
 
