@@ -10,7 +10,7 @@ import java.util.List;
 public interface ProfessorRepository extends JpaRepository<Professor, Long> {
 
     @Query("SELECT c FROM Professor c WHERE LOWER(c.nomeProfessor) LIKE LOWER(CONCAT('%', :nomeProfessor, '%'))")
-    List<Professor> buscarPorNomeProfessor(@Param("nome_Professor") String nome);
+    List<Professor> buscarPorNomeProfessor(@Param("nomeProfessor") String nome);
 
     boolean existsByEmailProfessor(String emailProfessor);
 }
