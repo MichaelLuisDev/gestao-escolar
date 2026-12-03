@@ -5,7 +5,6 @@ import com.projeto.gestao_escolar.exception.RegraDeNegocioException;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -27,7 +26,7 @@ public class Aluno {
     private String cpfAluno;
 
     @Column(name = "data_de_nascimento",nullable = false)
-    private Date dataDeNascimentoAluno;
+    private LocalDate dataDeNascimentoAluno;
 
     @Column(name = "rg")
     private String rgAluno;
@@ -56,7 +55,7 @@ public class Aluno {
     @Column(name = "celular")
     private String celularAluno;
 
-    @Column(name = "email", nullable = false,unique = true)
+    @Column(name = "email", nullable = false,unique = true, length = 254)
     private String emailAluno;
 
     @Column(name = "nome_da_mãe",nullable = false)
@@ -78,7 +77,7 @@ public class Aluno {
     public Aluno(Long id,
                  String nomeAluno,
                  String cpfAluno,
-                 Date dataDeNascimentoAluno,
+                 LocalDate dataDeNascimentoAluno,
                  String rgAluno, String ruaAluno,
                  String bairroAluno,
                  String logadouroAluno,
@@ -131,7 +130,7 @@ public class Aluno {
         validarTextoObrigatorio(nomeAluno,"nome do aluno", 150);
     }
     private void validarCpfAluno(){
-        validarTextoObrigatorio(cpfAluno,"cpf do aluno",30);
+        validarTextoObrigatorio(cpfAluno,"cpf do aluno",11);
     }
     private void validarDataDeNascimentoAluno(){
         if(dataDeNascimentoAluno == null){
@@ -218,11 +217,11 @@ public class Aluno {
         this.cpfAluno = cpfAluno;
     }
 
-    public Date getDataDeNascimentoAluno() {
+    public LocalDate getDataDeNascimentoAluno() {
         return dataDeNascimentoAluno;
     }
 
-    public void setDataDeNascimentoAluno(Date dataDeNascimentoAluno) {
+    public void setDataDeNascimentoAluno(LocalDate dataDeNascimentoAluno) {
         this.dataDeNascimentoAluno = dataDeNascimentoAluno;
     }
 
