@@ -121,6 +121,23 @@ public class Turma {
         }
     }
 
+    public void atualizarDados(Turma novaTurma) {
+        this.nomeTurma = novaTurma.getNomeTurma();
+        this.anoLetivoTurma = novaTurma.getAnoLetivoTurma();
+        this.semestreTurma = novaTurma.getSemestreTurma();
+        this.turno = novaTurma.getTurno();
+        this.capacidadeMaxima = novaTurma.getCapacidadeMaxima();
+        this.isAtiva = novaTurma.getIsAtiva();
+        this.dataInicioTurma = novaTurma.getDataInicioTurma();
+        this.dataFimTurma = novaTurma.getDataFimTurma();
+        this.salaDeAulaTurma = novaTurma.getSalaDeAulaTurma();
+
+        this.professor = novaTurma.getProfessor();
+        this.curso = novaTurma.getCurso();
+
+        novaTurma.validar();
+    }
+
     //Getters e Setters
 
 
@@ -172,11 +189,11 @@ public class Turma {
         this.capacidadeMaxima = capacidadeMaxima;
     }
 
-    public Boolean getAtiva() {
+    public Boolean getIsAtiva() {
         return isAtiva;
     }
 
-    public void setAtiva(Boolean ativa) {
+    public void setIsAtiva(Boolean ativa) {
         isAtiva = ativa;
     }
 
@@ -218,6 +235,14 @@ public class Turma {
 
     public void setProfessor(Professor professor) {
         this.professor = professor;
+    }
+
+    public Curso getCurso() {
+        return curso;
+    }
+
+    public void setCurso(Curso curso) {
+        this.curso = curso;
     }
 
     @Override
